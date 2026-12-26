@@ -5,6 +5,7 @@ import "./globals.css";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { profile } from "@/content/profile";
+import { SiteAnalytics } from "@/components/SiteAnalytics";
 
 const SITE_URL = "https://manjunathreddy.dev"; // ✏️ change once the domain is bought
 
@@ -33,6 +34,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Navbar />
         <main id="main" className="pt-16">{children}</main>
         <Footer />
+        <SiteAnalytics />
       </body>
     </html>
   );
