@@ -16,7 +16,6 @@ export const profile: Profile = {
   // ✏️ Availability: shown on the home page, /quick and the footer. Keep this wording exact.
   availability: [
     { label: "Placement", value: "12-month placement from June 2027" },
-    { label: "Right to work", value: "No sponsorship needed for placement" },
     { label: "Graduating", value: "Graduating September 2027" },
     { label: "Location", value: "Leicester · anywhere in the UK" },
   ],

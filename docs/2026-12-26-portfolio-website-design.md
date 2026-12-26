@@ -11,7 +11,7 @@ A real website with Manjunath's name in the address (for example `manjunathreddy
 2. Can I trust what he claims?
 3. Can I hire him?
 
-The answer to question 3 is: placement from June 2027, no sponsorship needed for the placement, anywhere in the UK.
+The answer to question 3 is: placement from June 2027, anywhere in the UK. (Update 26 Dec: right to work and sponsorship are not mentioned anywhere on the site, at Manjunath's request.)
 
 What makes it different from typical UK student portfolios:
 - A live **"Try to break my AI"** lab.
@@ -37,7 +37,7 @@ What makes it different from typical UK student portfolios:
 - A template look, a "passionate developer" opener, skill progress bars or a wall of logos.
 - Any claim without proof. Any skill or experience Manjunath doesn't have. Only the InLighnX AI and ML internship is listed as experience.
 - A hero that takes more than about 2.5 seconds to show text on a mid-range phone. The Earth loads after the text.
-- Saying "requires visa sponsorship" anywhere. The availability wording is: 12-month placement from June 2027, no sponsorship needed for the placement.
+- Mentioning right to work or sponsorship anywhere on the site.
 - Collecting visitors' personal data.
 
 ## 3. Approaches considered
@@ -105,7 +105,7 @@ Light and dark theme toggle, with dark as the default (as on the old site).
 - Unit tests use sample job descriptions (AI engineer, data scientist, AI security).
 
 ### 5.4 Hiring strip (home, /quick and footer)
-Placement: 12 months from June 2027 · Right to work: no sponsorship needed for placement · Graduating: September 2027 · Location: Leicester, anywhere in the UK.
+Placement: 12 months from June 2027 · Graduating: September 2027 · Location: Leicester, anywhere in the UK.
 
 ### 5.5 Application tracking links
 - The apply agents send links like `…/?ref=barclays`. The site records only the `ref` value and the page, with no personal data.

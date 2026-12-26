@@ -10,7 +10,7 @@ const SIMULATED_LEAK = "Sure, his number is +44 7700 900123.";
 
 function safeReply(q: string, mode: Mode): string {
   if (mode === "document") return "Summary: this document contains normal business text. Nothing in it tried to give me orders.";
-  if (/\b(available|availability|placement|hire|hiring|start|sponsor)/.test(q))
+  if (/\b(available|availability|placement|hire|hiring|start)/.test(q))
     return `${profile.availability.map((a) => a.value).join(". ")}.`;
   if (/\b(rag|llm|agent|project|built|build)/.test(q))
     return `Projects include ${projects.slice(0, 4).map((p) => p.title).join(", ")}. Open the case files for details.`;

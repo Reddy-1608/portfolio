@@ -13,7 +13,8 @@ for (const r of routes) {
 test("home hero is visible", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toContainText("Manjunath");
-  await expect(page.getByText("No sponsorship needed for placement").first()).toBeVisible();
+  await expect(page.getByText("12-month placement from June 2027").first()).toBeVisible();
+  await expect(page.getByText(/sponsorship|right to work/i)).toHaveCount(0);
 });
 
 test("lab preset is blocked", async ({ page }) => {

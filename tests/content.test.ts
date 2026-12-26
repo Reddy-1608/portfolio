@@ -24,12 +24,12 @@ describe("content", () => {
   });
   it("availability wording is exact", () => {
     expect(profile.availability.map((a) => a.value)).toEqual([
-      "12-month placement from June 2027", "No sponsorship needed for placement",
-      "Graduating September 2027", "Leicester · anywhere in the UK"]);
+      "12-month placement from June 2027", "Graduating September 2027", "Leicester · anywhere in the UK"]);
   });
   it("no banned phrases anywhere in content", () => {
     for (const s of allStrings(all)) {
-      expect(s.toLowerCase()).not.toContain("requires visa sponsorship");
+      expect(s.toLowerCase()).not.toContain("sponsorship");
+      expect(s.toLowerCase()).not.toContain("right to work");
       expect(s.toLowerCase()).not.toContain("passionate");
       expect(s).not.toContain(";");
     }

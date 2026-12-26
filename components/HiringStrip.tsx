@@ -14,7 +14,7 @@ export function HiringStrip({ variant = "full" }: { variant?: "full" | "compact"
   return (
     <ul
       aria-label="Availability"
-      className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-border bg-border md:grid-cols-4"
+      className="grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-3"
     >
       {profile.availability.map((a) => (
         <li key={a.label} className="bg-card px-5 py-4">

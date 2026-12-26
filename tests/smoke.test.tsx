@@ -6,7 +6,7 @@ describe("HiringStrip", () => {
   it("shows the exact availability wording", () => {
     render(<HiringStrip variant="full" />);
     expect(screen.getByText("12-month placement from June 2027")).toBeTruthy();
-    expect(screen.getByText("No sponsorship needed for placement")).toBeTruthy();
+    expect(screen.queryByText(/sponsorship|right to work/i)).toBeNull();
     expect(screen.getByText("Graduating September 2027")).toBeTruthy();
     expect(screen.getByText("Leicester · anywhere in the UK")).toBeTruthy();
   });
