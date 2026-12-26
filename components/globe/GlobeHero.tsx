@@ -1,7 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { globePins } from "@/content/globe";
 import { GlobePanel } from "./GlobePanel";
 import { StaticGlobe } from "./StaticGlobe";
@@ -42,37 +42,42 @@ export function canUseWebGL(): boolean {
 
 const DEFAULT_DISTANCE = 3.1;
 
+type Env = { isTouch: boolean; can3d: boolean; startStatic: boolean };
+let envCache: Env | null = null;
+function getEnv(): Env {
+  if (!envCache) {
+    const can3d = canUseWebGL();
+    const isTouch = window.matchMedia?.("(pointer: coarse)").matches ?? false;
+    const nav = navigator as Navigator & { connection?: { saveData?: boolean } };
+    envCache = { isTouch, can3d, startStatic: !can3d || shouldStartStatic({ width: window.innerWidth, coarse: isTouch, saveData: !!nav.connection?.saveData }) };
+  }
+  return envCache;
+}
+const noSubscribe = () => () => {};
+const motionQuery = () => window.matchMedia?.("(prefers-reduced-motion: reduce)");
+const subscribeMotion = (cb: () => void) => { const mq = motionQuery(); mq?.addEventListener?.("change", cb); return () => mq?.removeEventListener?.("change", cb); };
+
 export function GlobeHero() {
-  const [mode, setMode] = useState<"checking" | "3d" | "static">("checking");
-  const [can3d, setCan3d] = useState(false);
-  const [isTouch, setIsTouch] = useState(false);
-  const [reduce, setReduce] = useState(false);
+  const env = useSyncExternalStore(noSubscribe, getEnv, () => null);
+  const reduce = useSyncExternalStore(subscribeMotion, () => motionQuery()?.matches ?? false, () => false);
+  const [choice, setChoice] = useState<"3d" | null>(null);
+  const [idleReady, setIdleReady] = useState(false);
   const [selected, setSelected] = useState<string | null>(null);
   const [hovered, setHovered] = useState<string | null>(null);
   const [distance, setDistance] = useState(DEFAULT_DISTANCE);
   const labelRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const isTouch = env?.isTouch ?? false;
+  const can3d = env?.can3d ?? false;
+  const mode: "checking" | "3d" | "static" = choice ?? (!env ? "checking" : env.startStatic ? "static" : idleReady ? "3d" : "checking");
 
+  // Load the 3D Earth only after the page text is ready and the browser is idle.
   useEffect(() => {
-    setIsTouch(window.matchMedia?.("(pointer: coarse)").matches ?? false);
-    const mq = window.matchMedia?.("(prefers-reduced-motion: reduce)");
-    setReduce(mq?.matches ?? false);
-    const onMq = () => setReduce(mq!.matches);
-    mq?.addEventListener?.("change", onMq);
-    const webgl = canUseWebGL();
-    setCan3d(webgl);
-    const nav = navigator as Navigator & { connection?: { saveData?: boolean } };
-    const startStatic = !webgl || shouldStartStatic({ width: window.innerWidth, coarse: window.matchMedia?.("(pointer: coarse)").matches ?? false, saveData: !!nav.connection?.saveData });
-    // Load the 3D Earth only after the page text is ready and the browser is idle.
+    if (!env || env.startStatic) return;
     const w = window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number; cancelIdleCallback?: (id: number) => void };
-    let idle: number | undefined;
-    if (startStatic) setMode("static");
-    else if (w.requestIdleCallback) idle = w.requestIdleCallback(() => setMode("3d"), { timeout: 2000 });
-    else idle = window.setTimeout(() => setMode("3d"), 300);
-    return () => {
-      mq?.removeEventListener?.("change", onMq);
-      if (idle !== undefined) (w.cancelIdleCallback ?? window.clearTimeout)(idle);
-    };
-  }, []);
+    if (w.requestIdleCallback) { const id = w.requestIdleCallback(() => setIdleReady(true), { timeout: 2000 }); return () => w.cancelIdleCallback?.(id); }
+    const t = window.setTimeout(() => setIdleReady(true), 300);
+    return () => window.clearTimeout(t);
+  }, [env]);
 
   const select = useCallback((id: string) => { setSelected(id); setDistance(2.75); }, []);
   const close = useCallback(() => { setSelected(null); setDistance(DEFAULT_DISTANCE); }, []);
@@ -106,7 +111,7 @@ export function GlobeHero() {
         )}
         {mode === "static" && <StaticGlobe onSelect={select} />}
         {mode === "static" && can3d && (
-          <button type="button" onClick={() => setMode("3d")} className="glass absolute bottom-3 right-3 min-h-[44px] rounded-lg px-3 text-sm font-semibold hover:text-accent">Show 3D Earth</button>
+          <button type="button" onClick={() => setChoice("3d")} className="glass absolute bottom-3 right-3 min-h-[44px] rounded-lg px-3 text-sm font-semibold hover:text-accent">Show 3D Earth</button>
         )}
         {mode === "checking" && <GlobeLoading />}
         <p className="pointer-events-none absolute bottom-3 left-3 text-xs text-muted">
