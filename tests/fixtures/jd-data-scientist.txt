@@ -1,0 +1,2 @@
+Data Scientist Placement 2027
+You will analyse large datasets with Python, pandas and SQL, build machine learning models with scikit-learn, communicate insights through data visualisation in Power BI or Tableau, and apply statistics to A/B tests.

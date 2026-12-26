@@ -1,0 +1,2 @@
+AI Security Analyst
+Help us secure large language model products. Red teaming LLMs, testing for prompt injection and jailbreaks, designing guardrails, and knowledge of the OWASP Top 10 for LLM Applications. Python scripting required. Cyber security background desirable.

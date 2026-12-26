@@ -1,0 +1,2 @@
+AI Engineer (Graduate) - London
+We are looking for an AI Engineer to build LLM applications. You will design retrieval-augmented generation (RAG) pipelines, build AI agents with LangGraph or LangChain, and write clean Python with unit tests (pytest). Experience with Git, Docker and CI/CD is a plus. Nice to have: AWS, Kubernetes.
