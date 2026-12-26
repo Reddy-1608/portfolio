@@ -1,10 +1,19 @@
-import { HiringStrip } from "@/components/HiringStrip";
+import { Hero } from "@/components/sections/Hero";
+import { StatsRow } from "@/components/sections/StatsRow";
+import { FeaturedCases } from "@/components/sections/FeaturedCases";
+import { LabTeaser } from "@/components/sections/LabTeaser";
+import { NotebookTeaser } from "@/components/sections/NotebookTeaser";
+import { CtaBand } from "@/components/sections/CtaBand";
 
 export default function Home() {
   return (
-    <section className="container-x py-24">
-      <h1 className="text-5xl font-bold">Hi, I&apos;m Manjunath</h1>
-      <div className="mt-8"><HiringStrip /></div>
-    </section>
+    <>
+      <Hero />
+      <StatsRow />
+      <FeaturedCases />
+      <LabTeaser />
+      <NotebookTeaser />
+      <CtaBand />
+    </>
   );
 }
