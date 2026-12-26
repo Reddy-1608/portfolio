@@ -17,11 +17,24 @@ function GlobeLoading() {
   );
 }
 
+/** Software WebGL (no graphics chip) would draw the Earth on the CPU and freeze the page. */
+export function isSoftwareRenderer(renderer: string): boolean {
+  return /swiftshader|llvmpipe|softpipe|basic render driver|software/i.test(renderer);
+}
+
+/** Small touch screens and data-saver users start with the light globe and can switch on 3D. */
+export function shouldStartStatic(d: { width: number; coarse: boolean; saveData: boolean }): boolean {
+  return d.saveData || (d.coarse && d.width < 768);
+}
+
 export function canUseWebGL(): boolean {
   try {
     const c = document.createElement("canvas");
-    const ok = !!(window.WebGLRenderingContext && (c.getContext("webgl2") || c.getContext("webgl")));
-    return ok && (navigator.hardwareConcurrency ?? 4) >= 2;
+    const gl = (c.getContext("webgl2") || c.getContext("webgl")) as WebGLRenderingContext | null;
+    if (!gl || (navigator.hardwareConcurrency ?? 4) < 2) return false;
+    const info = gl.getExtension("WEBGL_debug_renderer_info");
+    const renderer = info ? String(gl.getParameter(info.UNMASKED_RENDERER_WEBGL)) : "";
+    return !isSoftwareRenderer(renderer);
   } catch {
     return false;
   }
@@ -31,6 +44,7 @@ const DEFAULT_DISTANCE = 3.1;
 
 export function GlobeHero() {
   const [mode, setMode] = useState<"checking" | "3d" | "static">("checking");
+  const [can3d, setCan3d] = useState(false);
   const [isTouch, setIsTouch] = useState(false);
   const [reduce, setReduce] = useState(false);
   const [selected, setSelected] = useState<string | null>(null);
@@ -44,8 +58,20 @@ export function GlobeHero() {
     setReduce(mq?.matches ?? false);
     const onMq = () => setReduce(mq!.matches);
     mq?.addEventListener?.("change", onMq);
-    setMode(canUseWebGL() ? "3d" : "static");
-    return () => mq?.removeEventListener?.("change", onMq);
+    const webgl = canUseWebGL();
+    setCan3d(webgl);
+    const nav = navigator as Navigator & { connection?: { saveData?: boolean } };
+    const startStatic = !webgl || shouldStartStatic({ width: window.innerWidth, coarse: window.matchMedia?.("(pointer: coarse)").matches ?? false, saveData: !!nav.connection?.saveData });
+    // Load the 3D Earth only after the page text is ready and the browser is idle.
+    const w = window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number; cancelIdleCallback?: (id: number) => void };
+    let idle: number | undefined;
+    if (startStatic) setMode("static");
+    else if (w.requestIdleCallback) idle = w.requestIdleCallback(() => setMode("3d"), { timeout: 2000 });
+    else idle = window.setTimeout(() => setMode("3d"), 300);
+    return () => {
+      mq?.removeEventListener?.("change", onMq);
+      if (idle !== undefined) (w.cancelIdleCallback ?? window.clearTimeout)(idle);
+    };
   }, []);
 
   const select = useCallback((id: string) => { setSelected(id); setDistance(2.75); }, []);
@@ -79,6 +105,9 @@ export function GlobeHero() {
           </>
         )}
         {mode === "static" && <StaticGlobe onSelect={select} />}
+        {mode === "static" && can3d && (
+          <button type="button" onClick={() => setMode("3d")} className="glass absolute bottom-3 right-3 min-h-[44px] rounded-lg px-3 text-sm font-semibold hover:text-accent">Show 3D Earth</button>
+        )}
         {mode === "checking" && <GlobeLoading />}
         <p className="pointer-events-none absolute bottom-3 left-3 text-xs text-muted">
           {isTouch ? "Tap a pin to explore" : "Drag to rotate · click a pin to explore"}

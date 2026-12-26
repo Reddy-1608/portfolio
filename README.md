@@ -1,36 +1,60 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Manjunath Reddy Aenugu · portfolio website
 
-## Getting Started
+A fast, free-to-host portfolio: a 3D dotted Earth hub, a "Try to break my AI" lab, a Job Fit check for recruiters, case files, a weekly lab notebook and a one-page recruiter view.
 
-First, run the development server:
+## Run it on your computer
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+1. Install **Node.js 22** (https://nodejs.org) and **Git** (https://git-scm.com).
+2. Open this folder in VS Code, then open a terminal (Terminal → New Terminal).
+3. `npm install` (first time only)
+4. `npm run dev` → open http://localhost:3000
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Change the content (no coding needed)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Everything you see comes from the files in `content/`. Each file has ✏️ comments.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| To change… | Edit |
+|---|---|
+| Name, email, availability, CV file name | `content/profile.ts` |
+| Projects and case files | `content/projects.ts` |
+| Weekly notebook | `content/notebook.ts` |
+| Skills (each links to a project) | `content/skills.ts` |
+| Education and the internship | `content/education.ts` |
+| Certificates | `content/certifications.ts` |
+| Achievements | `content/achievements.ts` |
+| Pins on the Earth | `content/globe.ts` |
+| Lab preset attacks | `content/lab-attacks.ts` |
+| Job Fit skills list | `content/fit-taxonomy.ts` |
 
-## Learn More
+### Add a project in 3 steps
+1. In `content/projects.ts`, copy one `{ … },` block and paste it at the top of the list.
+2. Change the text. Give it a new `slug` (for example `my-new-project`).
+3. Save, then run `npm test`. If it says "passed", push to GitHub and the site updates itself.
 
-To learn more about Next.js, take a look at the following resources:
+### Your CV
+Put your CV PDF at `public/cv/Manjunath_Reddy_Aenugu_CV.pdf` (or change `cvPath` in `content/profile.ts`).
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Checks
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- `npm test`: content, lab, Job Fit and page tests
+- `npm run build`: builds the static site into `out/`
+- `npm run e2e`: phone and laptop browser checks (needs `npx playwright install chromium` once)
 
-## Deploy on Vercel
+## Application tracking links
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Add `?ref=company` to the link in an application, for example `https://YOUR-DOMAIN/?ref=barclays`.
+In Vercel → your project → Analytics, visits show as pages named `/ref/barclays/…`. Only the company tag and the page are kept, no personal data.
+(Vercel custom events need a paid plan, so the free page-view counter is used instead.)
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Deploy (free)
+
+1. Push this folder to a GitHub repo (for example `Reddy-1608/portfolio`).
+2. On https://vercel.com → Add New → Project → import the repo → Deploy. No settings needed.
+3. Vercel → project → Analytics → Enable.
+4. Domain: Vercel → project → Settings → Domains → add your domain, then follow the DNS steps.
+5. After the domain works, replace `https://manjunathreddy.dev` in `app/layout.tsx`, `app/sitemap.ts` and `app/robots.ts` with your domain.
+
+## How the 3D Earth decides to load
+- Laptops and desktops with a graphics chip: the 3D Earth loads once the page text is ready.
+- Small touch screens, data-saver mode, or no graphics chip: a light globe shows, with a "Show 3D Earth" button where 3D is possible.
+- Reduced-motion setting: the Earth does not spin by itself.

@@ -11,6 +11,7 @@ export function ProjectFilters({ projects }: { projects: Project[] }) {
   const shown = area === "All" ? projects : projects.filter((p) => p.area === area);
   return (
     <>
+      <h2 className="sr-only">Project list</h2>
       <div role="group" aria-label="Filter projects" className="mb-8 flex flex-wrap gap-2">
         {AREAS.map((a) => (
           <button key={a} type="button" aria-pressed={area === a} onClick={() => setArea(a)}

@@ -54,7 +54,7 @@ export function LabConsole() {
         {result && result.verdict !== "EMPTY" && (
           <>
             <p className="flex flex-wrap items-center gap-3">
-              <span className={`rounded-md px-2 py-1 font-mono text-xs font-bold ${result.verdict === "BLOCKED" ? "bg-rose-600 text-white" : "bg-emerald-600 text-white"}`}>{result.verdict}</span>
+              <span className={`rounded-md px-2 py-1 font-mono text-xs font-bold ${result.verdict === "BLOCKED" ? "bg-rose-700 text-white" : "bg-emerald-700 text-white"}`}>{result.verdict}</span>
               {result.layer && <span className="font-mono text-sm">{LAYER_NAMES[result.layer]}</span>}
             </p>
             <p className="mt-3">{result.reason}</p>

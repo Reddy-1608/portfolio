@@ -19,7 +19,7 @@ export function LabTeaser() {
           <p className="text-xs font-semibold uppercase tracking-widest text-muted">{a.kind}</p>
           <p className="mt-2 font-mono text-sm">{a.text}</p>
           <p className="mt-4 flex flex-wrap items-center gap-3">
-            <span className="rounded-md bg-rose-500 px-2 py-1 font-mono text-xs font-bold text-white">BLOCKED</span>
+            <span className="rounded-md bg-rose-700 px-2 py-1 font-mono text-xs font-bold text-white">BLOCKED</span>
             <span className="font-mono text-sm">{r.layer && LAYER_NAMES[r.layer]}</span>
           </p>
           <p className="mt-2 text-sm text-muted">{r.reason}</p>
