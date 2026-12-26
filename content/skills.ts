@@ -5,7 +5,6 @@ export const skillGroups: SkillGroup[] = [
   { group: "LLMs, RAG and agents", skills: [
     { name: "RAG", evidence: ["rag-from-scratch", "legal-ai-assistant", "multimodal-rag", "agentic-rag-live-data"] },
     { name: "LangGraph and agents", evidence: ["agentic-rag-live-data", "ai-research-agent"] },
-    { name: "LangChain", evidence: ["legal-ai-assistant"] },
     { name: "Ollama and local models", evidence: ["promptshield", "offline-ai-guardrails"] },
   ]},
   { group: "AI security", skills: [
