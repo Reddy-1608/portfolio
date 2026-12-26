@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-const routes = ["/", "/lab/", "/fit/", "/projects/", "/projects/promptshield/", "/notebook/", "/skills/", "/education/", "/certifications/", "/achievements/", "/contact/", "/quick/", "/cv/"];
+const routes = ["/", "/lab/", "/fit/", "/projects/", "/projects/promptshield/", "/notebook/", "/plan/", "/admin/", "/skills/", "/education/", "/certifications/", "/achievements/", "/contact/", "/quick/", "/cv/"];
 
 for (const r of routes) {
   test(`${r} loads`, async ({ page }) => {
@@ -44,4 +44,17 @@ test("explore buttons open the panel", async ({ page }) => {
   await expect(page.getByRole("dialog", { name: "Projects" })).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toHaveCount(0);
+});
+
+test("admin can log in, tick a task and see it live", async ({ page }) => {
+  test.skip(!process.env.E2E_ADMIN_PASSWORD, "needs a local admin password");
+  await page.goto("/admin/");
+  await page.getByLabel("Password").fill(process.env.E2E_ADMIN_PASSWORD!);
+  await page.getByRole("button", { name: "Log in" }).click();
+  await page.getByLabel("Week", { exact: true }).selectOption("3");
+  await page.getByRole("group", { name: "Status of task 1" }).getByRole("button", { name: "Done" }).click();
+  await page.getByRole("button", { name: "Save changes" }).click();
+  await expect(page.getByText("Saved. It is live on /plan now.")).toBeVisible();
+  await page.goto("/plan/");
+  await expect(page.locator("#week-3")).toContainText("1/3");
 });

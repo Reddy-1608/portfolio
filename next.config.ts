@@ -1,8 +1,7 @@
 import type { NextConfig } from "next";
 
-// Static export: `npm run build` writes a plain website into /out (free to host on Vercel).
+// Most pages are prerendered. /plan and the /api routes run on Vercel so the 52 week plan updates live.
 const nextConfig: NextConfig = {
-  output: "export",
   trailingSlash: true,
   images: { unoptimized: true },
   turbopack: {
