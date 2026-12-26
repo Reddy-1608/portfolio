@@ -26,7 +26,7 @@ export const projects: Project[] = [
     decision: "Judged models by fraud cost, not accuracy.",
     limitations: "One public dataset with anonymised features, so results may not carry over to a real bank's data without retraining and monitoring for drift.",
     tags: ["Python", "scikit-learn", "imbalanced data", "evaluation"],
-    repo: "https://github.com/Reddy-1608/credit-card-fraud-detection", // ✏️ check this link
+    repo: "https://github.com/Reddy-1608/credit-card-fraud-detection",
   },
   {
     slug: "promptshield",
@@ -67,7 +67,7 @@ export const projects: Project[] = [
     decision: "A safe calculator instead of letting the model run code.",
     limitations: "Depends on external tools being available. Evaluation set is small and hand-written.",
     tags: ["LangGraph", "RAG", "agents", "Python", "evaluation"],
-    repo: "https://github.com/Reddy-1608/agentic-rag-realtime-plus", // ✏️ check this link
+    repo: "https://github.com/Reddy-1608/agentic-rag-realtime-plus",
   },
   {
     slug: "offline-ai-guardrails",
@@ -102,6 +102,7 @@ export const projects: Project[] = [
     decision: "Every answer must show the passage it came from.",
     limitations: "Not legal advice. Tested on a small document set.",
     tags: ["RAG", "LangChain", "Python"],
+    repo: "https://github.com/Reddy-1608/legal-ai-assistant-plus",
   },
   {
     slug: "multimodal-rag",
@@ -119,6 +120,7 @@ export const projects: Project[] = [
     decision: "Keep text and image indexes separate and merge results.",
     limitations: "Small test set.",
     tags: ["RAG", "multimodal", "Python"],
+    repo: "https://github.com/Reddy-1608/multimodal-rag-plus",
   },
   {
     slug: "ai-research-agent",
@@ -136,6 +138,7 @@ export const projects: Project[] = [
     decision: "Make the agent show its plan before it starts.",
     limitations: "Report quality depends on the sources it finds.",
     tags: ["agents", "LangGraph", "Python"],
+    repo: "https://github.com/Reddy-1608/research-agent-plus",
   },
   {
     slug: "rag-from-scratch",
@@ -153,6 +156,7 @@ export const projects: Project[] = [
     decision: "Build it by hand first, then use frameworks knowingly.",
     limitations: "Not tuned for scale.",
     tags: ["RAG", "embeddings", "Python"],
+    repo: "https://github.com/Reddy-1608/rag-from-scratch-plus",
   },
   {
     slug: "mortgage-loan-analysis",
