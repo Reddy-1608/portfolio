@@ -7,7 +7,7 @@ import { Footer } from "@/components/Footer";
 import { profile } from "@/content/profile";
 import { SiteAnalytics } from "@/components/SiteAnalytics";
 
-const SITE_URL = "https://manjunathreddy.dev"; // ✏️ change once the domain is bought
+const SITE_URL = "https://manjunath-reddy.vercel.app"; // ✏️ change once the domain is bought
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
