@@ -21,7 +21,7 @@ export const viewport: Viewport = { themeColor: "#060914", colorScheme: "dark li
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en-GB" className="dark" suppressHydrationWarning>
+    <html lang="en-GB" className="dark" data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
         <script
           dangerouslySetInnerHTML={{
